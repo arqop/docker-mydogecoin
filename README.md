@@ -8,4 +8,4 @@ The image builds the daemon and CLI on Ubuntu 24.04 with the Berkeley DB 5.3 wal
 
 ## Compose
 
-`compose.yaml` publishes P2P TCP 22777. RPC TCP 22776 is reachable only over the internal Zetacoin RPC backend network. The node reads its credentials and RPC settings from `mydogecoin.conf` in the mounted data directory.
+`compose.yaml` is a service fragment included by Elias's `/mnt/disk6/arqop/compose.yaml`; this keeps the generated container under the fleet's `arqop-stack` Compose project. It publishes P2P TCP 22777. RPC TCP 22776 is reachable only over the internal Zetacoin RPC backend network. The node reads its credentials and RPC settings from `mydogecoin.conf` in the mounted data directory. The deployment pins the GitHub Actions image digest.
