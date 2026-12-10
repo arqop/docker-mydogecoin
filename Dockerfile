@@ -35,7 +35,7 @@ ENV HOME=/home/mydogecoin
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates coreutils curl libboost-chrono1.83.0 libboost-filesystem1.83.0 \
     libboost-program-options1.83.0 libboost-system1.83.0 libboost-thread1.83.0 \
-    libdb5.3++t64 libevent-2.1-7t64 libssl3t64 \
+    libdb5.3++t64 libevent-2.1-7t64 libevent-pthreads-2.1-7t64 libssl3t64 \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --system --gid 10001 mydogecoin \
     && useradd --system --uid 10001 --gid 10001 --create-home --home-dir /home/mydogecoin \
