@@ -1,0 +1,45 @@
+name: mydogecoin
+services:
+  mydogecoin:
+    image: ghcr.io/arqop/mydogecoin:latest
+    pull_policy: always
+    restart: unless-stopped
+    stop_grace_period: 2m
+    command:
+      - -datadir=/home/mydogecoin/.mydogecoin
+      - -conf=/home/mydogecoin/.mydogecoin/mydogecoin.conf
+      - -printtoconsole
+    volumes:
+      - type: bind
+        source: ./mydogecoin-data
+        target: /home/mydogecoin/.mydogecoin
+        bind:
+          create_host_path: false
+    ports:
+      - "22777:22777/tcp"
+    networks:
+      mydogecoin_net: {}
+      zetacoin_rpc:
+        ipv4_address: 10.240.53.4
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          mydogecoin-cli -datadir=/home/mydogecoin/.mydogecoin
+          -conf=/home/mydogecoin/.mydogecoin/mydogecoin.conf getblockcount >/dev/null
+      interval: 30s
+      timeout: 10s
+      retries: 6
+      start_period: 3m
+    logging:
+      driver: local
+networks:
+  mydogecoin_net:
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: 10.240.55.0/24
+        - subnet: fd42:598a:e892:20::/64
+  zetacoin_rpc:
+    external: true
+    name: arqop-stack_zetacoin_rpc_backend
