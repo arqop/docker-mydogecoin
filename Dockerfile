@@ -7,7 +7,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
     autoconf automake bsdmainutils build-essential ca-certificates curl libboost-chrono-dev \
     libboost-filesystem-dev libboost-program-options-dev libboost-system-dev libboost-thread-dev \
-    libevent-dev libssl-dev libtool pkg-config \
+    libdb5.3++-dev libdb5.3-dev libevent-dev libssl-dev libtool pkg-config \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /tmp
 RUN curl --fail --show-error --location --retry 3 \
@@ -17,7 +17,7 @@ RUN curl --fail --show-error --location --retry 3 \
     && tar -xzf source.tar.gz -C source --strip-components=1
 WORKDIR /tmp/source
 RUN ./autogen.sh \
-    && ./configure --without-gui --without-miniupnpc --disable-wallet --disable-tests --disable-bench \
+    && ./configure --without-gui --without-miniupnpc --disable-tests --disable-bench \
     && make -j"${MAKE_JOBS}" \
     && install -d /out/bin \
     && install -m 0755 src/mydogecoind /out/bin/mydogecoind \
@@ -35,7 +35,7 @@ ENV HOME=/home/mydogecoin
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates coreutils curl libboost-chrono1.83.0 libboost-filesystem1.83.0 \
     libboost-program-options1.83.0 libboost-system1.83.0 libboost-thread1.83.0 \
-    libevent-2.1-7t64 libssl3t64 \
+    libdb5.3++t64 libevent-2.1-7t64 libssl3t64 \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --system --gid 10001 mydogecoin \
     && useradd --system --uid 10001 --gid 10001 --create-home --home-dir /home/mydogecoin \
