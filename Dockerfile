@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS build
-ARG SOURCE_COMMIT=c1f88292e8da2852fd20b96050b27ef490638c14
-ARG SOURCE_ARCHIVE_SHA256=50f9549d41e1d32d91441a2379fd7036e151b3127cc165584af3187f2143650d
+ARG SOURCE_COMMIT=dc3582784a56145b231783624fce0eeb204f4234
+ARG SOURCE_ARCHIVE_SHA256=dfc130429797b05194e1ae32cdcbdd3e50ff173cc6f9ca899d1673b71fa4d2ca
 ARG MAKE_JOBS=2
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -25,7 +25,7 @@ RUN ./autogen.sh \
     && strip --strip-unneeded /out/bin/mydogecoind /out/bin/mydogecoin-cli
 
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
-ARG SOURCE_COMMIT=c1f88292e8da2852fd20b96050b27ef490638c14
+ARG SOURCE_COMMIT=dc3582784a56145b231783624fce0eeb204f4234
 ARG MYDOGECOIN_VERSION=1.14.2-arqop1
 LABEL org.opencontainers.image.title="Mydogecoin Core" \
       org.opencontainers.image.source="https://github.com/arqop/docker-mydogecoin" \
