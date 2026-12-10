@@ -26,7 +26,7 @@ RUN ./autogen.sh \
 
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
 ARG SOURCE_COMMIT=c1f88292e8da2852fd20b96050b27ef490638c14
-ARG MYDOGECOIN_VERSION=0.21.0-arqop1
+ARG MYDOGECOIN_VERSION=1.14.2-arqop1
 LABEL org.opencontainers.image.title="Mydogecoin Core" \
       org.opencontainers.image.source="https://github.com/arqop/docker-mydogecoin" \
       org.opencontainers.image.revision="${SOURCE_COMMIT}" \
